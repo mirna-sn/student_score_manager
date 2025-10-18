@@ -1,0 +1,42 @@
+num_students = int(input("Enter the number of students in the class: "))
+while num_students <= 0:
+    num_students = int(input("The number of students is not valid. Please enter a valid number: "))
+
+students = []
+
+for i in range(num_students):
+    name = input(f"Enter student {i+1}'s name: ")
+    score = int(input(f"Enter {name}'s score: "))
+    while score < 0 or score > 100:
+        score = int(input(f"The score is invalid. Please enter a number between 0 and 100: "))
+    students.append((name, score))
+
+scores = []
+highest_score = 0
+failing_students = []
+
+def sum_scores_recursive(scores):
+    if not scores:
+        return 0
+    else:
+        return scores[0] + sum_scores_recursive(scores[1:])
+
+for name, score in students:
+    print(f"Student name: {name}, Score: {score} ")
+
+    scores.append(score)
+
+    if score > highest_score:
+        highest_score = score
+        top_student = name
+
+    if score < 60:
+        failing_students.append(name)
+
+total_score = sum_scores_recursive(scores)
+    
+print(f"The average score of the class is: {total_score / len(students)}")
+print(f"{top_student} scored the highest grade and it is {highest_score}")
+print(f"The students who failed are: {", ".join(failing_students)}")
+
+
